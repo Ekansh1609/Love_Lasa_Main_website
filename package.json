@@ -1,5 +1,5 @@
 {
-  "name": "szabo-sihag-clone",
+  "name": "love-lasa",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -24,7 +24,7 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
+  "description": "LOVE LASA handcrafted luxury fashion storefront.",
   "main": "index.js",
   "keywords": [],
   "author": "",

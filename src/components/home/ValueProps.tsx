@@ -4,15 +4,15 @@ import { VALUE_PROPS } from "@/data/siteData";
 export function ValueProps() {
   return (
     <>
-      <section className="w-full bg-[#ffffff] py-10 md:py-[60px] m-0">
-        <div className="max-w-[1200px] mx-auto px-5">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[30px] md:gap-[40px] text-center">
+      <section className="w-full bg-[#ffffff] py-[var(--fluid-section-py)] m-0">
+        <div className="w-full px-[var(--fluid-gutter)]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-[1.75rem] md:gap-[2.5rem] lg:gap-[3.5rem] text-center">
             {VALUE_PROPS.map((prop, idx) => (
-              <div key={idx} className="flex flex-col items-center justify-center p-3 md:p-5">
-                <h3 className="text-[11.9px] md:text-[14px] font-normal text-[#000000] tracking-normal mb-2 md:mb-2.5 leading-[1.3] font-sans">
+              <div key={idx} className="flex flex-col items-center justify-start p-[0.5rem] sm:p-[1rem]">
+                <h3 className="text-fluid-lg font-medium text-black tracking-normal mb-[0.625rem] md:mb-[0.75rem] font-sans min-h-[1.4em] md:min-h-[2.7em] xl:min-h-0 flex items-center justify-center">
                   {prop.heading}
                 </h3>
-                <p className="text-[11.7px] md:text-[13px] text-[#666666] leading-[1.6] font-sans m-0">
+                <p className="text-fluid-sm text-[#555555] font-sans m-0 max-w-[26rem]">
                   {prop.text}
                 </p>
               </div>
@@ -21,7 +21,7 @@ export function ValueProps() {
         </div>
       </section>
 
-      {/* Full-width 1px light-gray divider matching live site */}
+      {/* Section divider */}
       <div className="w-full h-[1px] bg-[#e6e6e6]" />
     </>
   );

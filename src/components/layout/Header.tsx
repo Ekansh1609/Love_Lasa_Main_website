@@ -44,45 +44,45 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 left-0 w-full z-40 bg-white h-[60px] md:h-20 transition-all duration-200">
-        <div className="w-full h-full px-4 sm:px-6 md:px-10 flex items-center justify-between">
+      <header className="sticky top-0 left-0 w-full z-40 bg-white h-[3.75rem] md:h-[5rem] transition-all duration-200">
+        <div className="w-full h-full px-[var(--fluid-gutter)] flex items-center justify-between">
           {/* Left Section: Mobile Menu & Search OR Desktop Navigation */}
-          <div className="flex items-center gap-1 sm:gap-2 flex-1">
-            {/* Mobile Hamburger (44x44 touch target, 20x20 2-line icon) */}
+          <div className="flex items-center gap-[0.25rem] sm:gap-[0.5rem] flex-1">
+            {/* Mobile Hamburger */}
             <button
               onClick={() => setIsMobileDrawerOpen(true)}
-              className="md:hidden w-11 h-11 flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="md:hidden w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open navigation menu"
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 6.5H17" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-                <path d="M3 13.5H17" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+              <svg className="w-[1.25rem] h-[1.25rem]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 6.5H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                <path d="M3 13.5H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
             </button>
 
-            {/* Mobile Search Button (44x44 touch target, 22x22 icon) */}
+            {/* Mobile Search Button */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="md:hidden w-11 h-11 flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="md:hidden w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Search"
             >
-              <Search size={22} strokeWidth={1} />
+              <Search className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
             </button>
 
-            {/* Desktop & Tablet Navigation (>= 768px): Solid 14px font size, Sibling Dimming on Hover */}
-            <nav className="hidden md:flex items-center space-x-4 lg:space-x-5 group/nav">
-              {/* Primary 4 Links (Shop, Retailers, Press, About) */}
+            {/* Primary Navigation */}
+            <nav className="hidden md:flex items-center gap-x-[1.125rem] group/nav">
+              {/* Primary Links */}
               {primaryLinks.map((link) => {
                 if (link.hasMegaMenu) {
                   return (
                     <div
                       key={link.label}
-                      className="relative h-20 flex items-center"
+                      className="relative h-[5rem] flex items-center"
                       onMouseEnter={() => setIsMegaMenuOpen(true)}
                     >
                       <Link
                         href={link.href}
-                        className="text-[14px] font-normal text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[44px] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
+                        className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
                       >
                         {link.label}
                       </Link>
@@ -94,30 +94,30 @@ export function Header() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-[14px] font-normal text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[44px] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
+                    className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
                   >
                     {link.label}
                   </Link>
                 );
               })}
 
-              {/* Extra links: visible on wide screens (>= 1150px) */}
-              <div className="hidden xl:flex items-center space-x-4 lg:space-x-5">
+              {/* Extended Links on Desktop */}
+              <div className="hidden xl:flex items-center gap-x-[1.125rem]">
                 {overflowLinks.map((link) => (
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-[14px] font-normal text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[44px] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
+                    className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
                   >
                     {link.label}
                   </Link>
                 ))}
               </div>
 
-              {/* Tablet 'More' Dropdown: Click to Toggle, Stays Open Until Click-Outside */}
+              {/* Tablet 'More' Dropdown */}
               <div
                 ref={moreDropdownRef}
-                className="relative xl:hidden h-20 flex items-center"
+                className="relative xl:hidden h-[5rem] flex items-center"
               >
                 <button
                   type="button"
@@ -125,26 +125,26 @@ export function Header() {
                     e.stopPropagation();
                     setIsMoreOpen((prev) => !prev);
                   }}
-                  className="flex items-center gap-1 text-[14px] font-normal text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[44px] whitespace-nowrap cursor-pointer group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70 select-none"
+                  className="flex items-center gap-[0.25rem] text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] whitespace-nowrap cursor-pointer group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70 select-none"
                   aria-expanded={isMoreOpen}
                 >
                   <span>More</span>
                   <ChevronDown
-                    size={14}
-                    className={`text-[#666] transition-transform duration-200 ${
+                    strokeWidth={1.35}
+                    className={`w-[0.875rem] h-[0.875rem] text-[#666] transition-transform duration-200 ${
                       isMoreOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {isMoreOpen && (
-                  <div className="absolute top-16 left-0 bg-white border border-[#e6e6e6] shadow-xl py-2 min-w-[170px] z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="absolute top-[4.25rem] left-0 bg-white border border-[#e6e6e6] shadow-xl py-[0.5rem] min-w-[10.625rem] z-50 animate-in fade-in zoom-in-95 duration-150">
                     {overflowLinks.map((link) => (
                       <Link
                         key={link.label}
                         href={link.href}
                         onClick={() => setIsMoreOpen(false)}
-                        className="block px-4 py-2 text-[14px] text-black hover:bg-[#f7f7f7] font-sans"
+                        className="block px-[1rem] py-[0.5rem] text-fluid-sm text-black hover:bg-[#f7f7f7] font-sans"
                       >
                         {link.label}
                       </Link>
@@ -155,24 +155,24 @@ export function Header() {
             </nav>
           </div>
 
-          {/* Center: Brand Wordmark (Exact Live Site: 16px, 600 weight, normal tracking) */}
+          {/* Center: Brand Wordmark */}
           <div className="shrink-0 text-center">
             <Link
               href="/"
-              className="text-[16px] font-semibold tracking-normal uppercase text-black inline-block py-2 font-sans whitespace-nowrap"
+              className="text-fluid-md md:text-fluid-lg font-bold tracking-[0.06em] uppercase text-black inline-block py-[0.5rem] font-sans whitespace-nowrap"
             >
               {SITE_METADATA.brandName}
             </Link>
           </div>
 
           {/* Right Section: Currency, Search, Account, Cart */}
-          <div className="flex items-center justify-end gap-1 sm:gap-2 flex-1">
-            {/* Currency Button (Tablet & Desktop >= 768px) */}
-            <div className="hidden md:flex items-center text-[12px] text-black mr-1">
+          <div className="flex items-center justify-end gap-[0.25rem] sm:gap-[0.5rem] lg:gap-[0.75rem] flex-1">
+            {/* Currency Selector */}
+            <div className="hidden md:flex items-center text-fluid-xs text-black mr-[0.25rem]">
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="bg-transparent border-0 py-1 pl-1 pr-2 text-black text-[12px] font-heading uppercase cursor-pointer focus:outline-none"
+                className="bg-transparent border-0 py-[0.25rem] pl-[0.25rem] pr-[0.5rem] text-black text-fluid-xs font-sans uppercase cursor-pointer focus:outline-none"
                 aria-label="Select currency"
               >
                 <option value="INR">INR</option>
@@ -182,48 +182,48 @@ export function Header() {
               </select>
             </div>
 
-            {/* Search Icon (44x44 touch target, 22x22 SVG) */}
+            {/* Search Icon */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="hidden md:flex w-11 h-11 items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="hidden md:flex w-[2.75rem] h-[2.75rem] items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open search dialog"
             >
-              <Search size={22} strokeWidth={1} />
+              <Search className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
             </button>
 
-            {/* Account Link (Visible on ALL Viewports: 44x44 touch target, 22x22 SVG) */}
+            {/* Account Link */}
             <Link
               href="/account"
-              className="w-11 h-11 flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+              className="w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity"
               aria-label="Account login"
             >
-              <User size={22} strokeWidth={1} />
+              <User className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
             </Link>
 
-            {/* Cart Button (44x44 touch target, 22x22 SVG) */}
+            {/* Cart Button */}
             <button
               onClick={openCart}
-              className="relative w-11 h-11 flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="relative w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open cart drawer"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="w-[22px] h-[22px]"
+                className="w-[1.4375rem] h-[1.4375rem]"
               >
                 <path
                   stroke="currentColor"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="1"
+                  strokeWidth="1.25"
                   d="M3.392 6.875h13.216v8.016c0 .567-.224 1.112-.624 1.513-.4.402-.941.627-1.506.627H5.522a2.13 2.13 0 0 1-1.506-.627 2.15 2.15 0 0 1-.624-1.513zM8.818 2.969h2.333c.618 0 1.211.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.313c0-.622.246-1.218.683-1.658a2.33 2.33 0 0 1 1.65-.686"
                 />
               </svg>
 
               {/* Cart Badge */}
               {totalCount > 0 && (
-                <span className="absolute top-[4.5px] right-[2.5px] w-5 h-5 bg-black text-white text-[10px] rounded-full flex items-center justify-center font-normal leading-none pointer-events-none">
+                <span className="absolute top-[0.1875rem] right-[0.0625rem] w-[1.2rem] h-[1.2rem] bg-black text-white text-[0.65rem] rounded-full flex items-center justify-center font-normal leading-none pointer-events-none">
                   {totalCount}
                 </span>
               )}

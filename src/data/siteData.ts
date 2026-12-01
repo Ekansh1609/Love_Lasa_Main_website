@@ -8,7 +8,8 @@ export const SITE_METADATA = {
 };
 
 export const HERO_DATA = {
-  videoUrl: "https://www.szabosihag.com/cdn/shop/videos/c/vp/c30a58f2169d46e990d265c513db927f/c30a58f2169d46e990d265c513db927f.HD-1080p-7.2Mbps-98948259.mp4?v=0",
+  leftImage: "/placeholder-portrait.svg",
+  leftImageAlt: "Lorem ipsum placeholder",
   rightImage: "/placeholder-portrait.svg",
   rightImageAlt: "Lorem ipsum placeholder",
   overlayTitle: '"lorem ipsum dolor sit amet"',

@@ -10,28 +10,28 @@ export function Footer() {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    const cleaned = email.trim();
+    if (cleaned) {
       setSubscribed(true);
       setEmail("");
     }
   };
 
-  // Combine links for clean continuous single-column flow on mobile
   const allLinks = [...FOOTER_COLUMNS[0].links, ...FOOTER_COLUMNS[1].links];
 
   return (
-    <footer className="w-full bg-white pt-12 md:pt-16 pb-6 px-6 md:px-10">
-      {/* Top Section: Single column on mobile, 50% left / 41% right on tablet & desktop (>=768px) */}
-      <div className="w-full flex flex-col md:flex-row justify-between items-start gap-10 md:gap-12 pb-12 md:pb-16">
-        {/* Link Menus: Single vertical column on mobile (<768px), 2-column side-by-side on tablet/desktop (>=768px) */}
+    <footer className="w-full bg-white py-[var(--fluid-section-py)] px-[var(--fluid-gutter)]">
+      {/* Top Section */}
+      <div className="w-full flex flex-col md:flex-row justify-between items-start gap-[2.5rem] md:gap-[3rem] pb-[3rem] md:pb-[4rem]">
+        {/* Navigation Columns */}
         <div className="w-full md:w-1/2">
-          {/* Mobile Single Column View (<768px - Exact Screenshot 3) */}
-          <ul className="md:hidden space-y-3">
+          {/* Mobile Single Column */}
+          <ul className="md:hidden space-y-[0.625rem]">
             {allLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="leading-[1.2]">
                 <Link
                   href={link.href}
-                  className="text-[12px] uppercase text-[#666666] hover:text-black transition-colors font-sans leading-[1.2]"
+                  className="text-fluid-xs uppercase text-[#444] hover:text-black transition-colors font-sans leading-[1.2]"
                 >
                   {link.label}
                 </Link>
@@ -39,14 +39,14 @@ export function Footer() {
             ))}
           </ul>
 
-          {/* Tablet & Desktop 2-Column View (>=768px - Exact Screenshot 1) */}
-          <div className="hidden md:grid md:grid-cols-2 gap-8 md:gap-12">
-            <ul className="space-y-3">
+          {/* Tablet & Desktop 2-Column Layout */}
+          <div className="hidden md:grid md:grid-cols-2 gap-[2rem] md:gap-[3rem]">
+            <ul className="space-y-[0.75rem]">
               {FOOTER_COLUMNS[0].links.map((link) => (
-                <li key={link.label}>
+                <li key={link.label} className="leading-[1.3]">
                   <Link
                     href={link.href}
-                    className="text-[12px] uppercase text-[#666666] hover:text-black transition-colors font-sans leading-[1.2]"
+                    className="text-fluid-xs uppercase text-[#444] hover:text-black transition-colors font-sans leading-[1.3] font-normal tracking-[0.03em]"
                   >
                     {link.label}
                   </Link>
@@ -54,12 +54,12 @@ export function Footer() {
               ))}
             </ul>
 
-            <ul className="space-y-3">
+            <ul className="space-y-[0.75rem]">
               {FOOTER_COLUMNS[1].links.map((link) => (
-                <li key={link.label}>
+                <li key={link.label} className="leading-[1.3]">
                   <Link
                     href={link.href}
-                    className="text-[12px] uppercase text-[#666666] hover:text-black transition-colors font-sans leading-[1.2]"
+                    className="text-fluid-xs uppercase text-[#444] hover:text-black transition-colors font-sans leading-[1.3] font-normal tracking-[0.03em]"
                   >
                     {link.label}
                   </Link>
@@ -69,37 +69,38 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Right Side: Newsletter Block */}
+        {/* Newsletter Subscription Block */}
         <div className="w-full md:w-[41%] flex flex-col justify-start">
-          <h6 className="text-[12px] font-normal uppercase text-black mb-3 font-sans">
+          <h6 className="text-fluid-sm font-medium uppercase text-black mb-[0.75rem] md:mb-[1rem] font-sans tracking-[0.03em]">
             Newsletter
           </h6>
 
           {subscribed ? (
-            <div className="p-3 bg-[#f5f5f5] text-[12px] text-black">
-              Thank you for subscribing to SZABO SIHAG.
+            <div className="p-[0.75rem] bg-[#f5f5f5] text-fluid-sm text-black">
+              Thank you for subscribing to LOVE LASA.
             </div>
           ) : (
-            <form onSubmit={handleSubscribe} className="w-full max-w-md">
-              {/* Enclosed input box with boxed arrow button matching Screenshot 3 */}
-              <div className="flex items-center border border-black bg-white overflow-hidden">
+            <form onSubmit={handleSubscribe} className="w-full max-w-[36rem]">
+              <div className="flex items-center border border-black bg-white overflow-hidden h-[var(--fluid-input-h)]">
                 <input
                   type="email"
                   required
+                  maxLength={254}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="flex-1 px-3 py-2.5 text-[14px] bg-transparent text-black placeholder:text-[#999] focus:outline-none font-sans"
+                  aria-label="Email address for newsletter"
+                  className="flex-1 px-[0.875rem] h-full text-fluid-sm bg-transparent text-black placeholder:text-[#888] focus:outline-none font-sans"
                 />
                 <button
                   type="submit"
                   aria-label="Subscribe"
-                  className="w-11 h-11 bg-[#f4f4f4] hover:bg-black hover:text-white flex items-center justify-center border-l border-black transition-colors cursor-pointer text-black"
+                  className="w-[var(--fluid-input-h)] h-full bg-[#f4f4f4] hover:bg-black hover:text-white flex items-center justify-center border-l border-black transition-colors cursor-pointer text-black shrink-0"
                 >
                   <svg
                     viewBox="0 0 20 20"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 fill-current"
+                    className="w-[1.375rem] h-[1.375rem] fill-current"
                   >
                     <path
                       clipRule="evenodd"
@@ -114,58 +115,56 @@ export function Footer() {
         </div>
       </div>
 
-      {/* 1px Divider above Utilities */}
+      {/* Horizontal Divider */}
       <div className="w-full h-[1px] bg-[#e6e6e6]" />
 
-      {/* Bottom Utilities Row: Centered & vertically stacked on mobile (Screenshot 3), side-by-side row on tablet/desktop */}
-      <div className="pt-6 pb-2 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-4 text-[12px] text-[rgba(0,0,0,0.6)] font-sans pr-0 md:pr-24">
-        {/* Mobile View: Centered stacked lines (<768px) */}
-        <div className="flex md:hidden flex-col items-center gap-2.5">
-          <p>© 2026 LOVE LASA, Powered by Shopify</p>
-          <button
-            onClick={() => alert("Terms and Policies")}
-            className="hover:text-black transition-colors underline underline-offset-2 cursor-pointer"
+      {/* Bottom Utilities Row */}
+      <div className="pt-[2rem] pb-[0.75rem] flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-[1rem] text-fluid-xs text-[#444] font-sans pr-0 md:pr-[6rem]">
+        {/* Mobile Layout */}
+        <div className="flex md:hidden flex-col items-center gap-[0.625rem]">
+          <p>© 2026 LOVE LASA. All rights reserved.</p>
+          <Link
+            href="/policies/terms-of-service"
+            className="hover:text-black transition-colors underline underline-offset-2"
           >
             Terms and Policies
-          </button>
+          </Link>
         </div>
 
-        {/* Tablet & Desktop View: Inline text with pipe (>=768px) */}
-        <div className="hidden md:flex items-center gap-4 flex-wrap">
-          <p>© 2026 LOVE LASA, Powered by Shopify</p>
+        {/* Tablet & Desktop Layout */}
+        <div className="hidden md:flex items-center gap-[1rem] flex-wrap">
+          <p>© 2026 LOVE LASA. All rights reserved.</p>
           <span className="text-[rgba(0,0,0,0.2)]">|</span>
-          <button
-            onClick={() => alert("Terms and Policies")}
-            className="hover:text-black transition-colors underline underline-offset-2 cursor-pointer"
+          <Link
+            href="/policies/terms-of-service"
+            className="hover:text-black transition-colors underline underline-offset-2"
           >
             Terms and Policies
-          </button>
+          </Link>
         </div>
 
-        {/* Social Icons: Exact 24px (w-6 h-6) with 11.2px gap in exact live order: Facebook, Instagram, X, Youtube */}
-        <div className="flex items-center justify-center gap-[11.2px] text-black">
-          {/* Facebook */}
+        {/* Social Links */}
+        <div className="flex items-center justify-center gap-[0.75rem] md:gap-[1rem] text-[#222]">
           <a
-            href="https://www.facebook.com/szabosihag/"
+            href="https://www.facebook.com/lovelasa"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook"
-            className="hover:text-[#666] transition-colors"
+            aria-label="LOVE LASA on Facebook"
+            className="hover:text-black transition-colors"
           >
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 20 20">
+            <svg className="w-[var(--fluid-social-icon)] h-[var(--fluid-social-icon)] fill-current" viewBox="0 0 20 20">
               <path d="M18 10.049C18 5.603 14.419 2 10 2c-4.419 0-8 3.603-8 8.049C2 14.067 4.925 17.396 8.75 18v-5.624H6.719v-2.328h2.03V8.275c0-2.017 1.195-3.132 3.023-3.132.874 0 1.79.158 1.79.158v1.98h-1.009c-.994 0-1.303.621-1.303 1.258v1.51h2.219l-.355 2.326H11.25V18c3.825-.604 6.75-3.933 6.75-7.951Z" />
             </svg>
           </a>
 
-          {/* Instagram */}
           <a
-            href="https://www.instagram.com/szabosihag/?hl=en"
+            href="https://www.instagram.com/lovelasa"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="hover:text-[#666] transition-colors"
+            aria-label="LOVE LASA on Instagram"
+            className="hover:text-black transition-colors"
           >
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 20 20">
+            <svg className="w-[var(--fluid-social-icon)] h-[var(--fluid-social-icon)] fill-current" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -174,15 +173,14 @@ export function Footer() {
             </svg>
           </a>
 
-          {/* X */}
           <a
-            href="https://x.com/szabosihag?lang=en"
+            href="https://x.com/lovelasa"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="X"
-            className="hover:text-[#666] transition-colors"
+            aria-label="LOVE LASA on X"
+            className="hover:text-black transition-colors"
           >
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 20 20">
+            <svg className="w-[var(--fluid-social-icon)] h-[var(--fluid-social-icon)] fill-current" viewBox="0 0 20 20">
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
@@ -191,15 +189,14 @@ export function Footer() {
             </svg>
           </a>
 
-          {/* YouTube */}
           <a
-            href="https://www.youtube.com/@szabosihag"
+            href="https://www.youtube.com/@lovelasa"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="YouTube"
-            className="hover:text-[#666] transition-colors"
+            aria-label="LOVE LASA on YouTube"
+            className="hover:text-black transition-colors"
           >
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 20 20">
+            <svg className="w-[var(--fluid-social-icon)] h-[var(--fluid-social-icon)] fill-current" viewBox="0 0 20 20">
               <path d="M18.16 5.87c.34 1.309.34 4.08.34 4.08s0 2.771-.34 4.08a2.125 2.125 0 0 1-1.53 1.53c-1.309.34-6.63.34-6.63.34s-5.321 0-6.63-.34a2.125 2.125 0 0 1-1.53-1.53c-.34-1.309-.34-4.08-.34-4.08s0-2.771.34-4.08a2.173 2.173 0 0 1 1.53-1.53C4.679 4 10 4 10 4s5.321 0 6.63.34a2.173 2.173 0 0 1 1.53 1.53ZM8.3 12.5l4.42-2.55L8.3 7.4v5.1Z" />
             </svg>
           </a>

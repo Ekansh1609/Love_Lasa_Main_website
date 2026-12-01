@@ -1,0 +1,31 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lsBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE7E2"/>
+      <stop offset="50%" stop-color="#DFDAD3"/>
+      <stop offset="100%" stop-color="#D5CFC7"/>
+    </linearGradient>
+    <linearGradient id="archGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#C2BCB3" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#B0A99E" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full Bleed 3:2 Architecture Canvas -->
+  <rect width="1200" height="800" fill="url(#lsBgGrad)"/>
+
+  <!-- Minimalist Atelier Architectural Layout -->
+  <rect x="40" y="40" width="1120" height="720" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+  <line x1="120" y1="0" x2="120" y2="800" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="1080" y1="0" x2="1080" y2="800" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="140" x2="1200" y2="140" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="660" x2="1200" y2="660" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Atelier Cutting Table / Showroom Arch -->
+  <path d="M420 660V340C420 240.59 500.59 160 600 160C699.41 160 780 240.59 780 340V660H420Z" fill="url(#archGrad)"/>
+  <circle cx="600" cy="340" r="60" fill="#FFFFFF" fill-opacity="0.4"/>
+
+  <!-- Typography -->
+  <text x="600" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#6E675F" letter-spacing="8">LOVE LASA</text>
+  <text x="600" y="720" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#8C847B" letter-spacing="4">FLAGSHIP ATELIER &amp; STUDIO • 3:2 LANDSCAPE</text>
+</svg>

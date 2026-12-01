@@ -25,9 +25,9 @@ export function EditorialColumns({ items }: EditorialColumnsProps) {
               className="w-full h-full object-cover object-center block"
             />
 
-            {/* Centered Title (Exact live site: 14px white text, Red Hat Text, 0px letter-spacing) */}
+            {/* Centered Editorial Title */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 max-w-[90%] text-center">
-              <p className="m-0 text-[14px] font-normal text-white font-sans tracking-normal leading-[1.4]">
+              <p className="m-0 text-fluid-base md:text-fluid-md font-normal text-white font-sans tracking-wide [text-shadow:0_2px_8px_rgba(0,0,0,0.5)]">
                 {item.title}
               </p>
             </div>

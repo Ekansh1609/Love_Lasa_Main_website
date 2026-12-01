@@ -1,9 +1,33 @@
 <svg width="900" height="1600" viewBox="0 0 900 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="900" height="1600" fill="#EAEAEA"/>
-  <rect x="250" y="600" width="400" height="400" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M450 680L380 780H520L450 680Z" stroke="#BBBBBB" stroke-width="2" fill="none"/>
-  <circle cx="490" cy="720" r="18" fill="#BBBBBB"/>
-  <path d="M300 950L400 830L480 910L540 850L600 950H300Z" fill="#D8D8D8"/>
-  <text x="50%" y="1030" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#777777" letter-spacing="4">EDITORIAL PLACEHOLDER</text>
-  <text x="50%" y="1065" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#999999" letter-spacing="2">9 : 16 RATIO</text>
+  <defs>
+    <linearGradient id="edBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4E0D9"/>
+      <stop offset="50%" stop-color="#D7D2C9"/>
+      <stop offset="100%" stop-color="#C9C3B8"/>
+    </linearGradient>
+    <linearGradient id="edSilhouetteGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#BAAF9E" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#9C907E" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full Bleed Luxury 9:16 Canvas -->
+  <rect width="900" height="1600" fill="url(#edBgGrad)"/>
+
+  <!-- Architectural Frame -->
+  <rect x="50" y="50" width="800" height="1500" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2" fill="none"/>
+  <line x1="100" y1="0" x2="100" y2="1600" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="800" y1="0" x2="800" y2="1600" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- High-Fashion Couture Silhouette -->
+  <circle cx="450" cy="450" r="90" fill="url(#edSilhouetteGrad)"/>
+  <path d="M425 540H475V620H425V540Z" fill="url(#edSilhouetteGrad)"/>
+  <path d="M450 620L250 700L160 1150L280 1200L330 920L410 1350H490L570 920L620 1200L740 1150L650 700L450 620Z" fill="url(#edSilhouetteGrad)"/>
+  <path d="M250 1160L280 1550H620L650 1160L450 1220L250 1160Z" fill="url(#edSilhouetteGrad)"/>
+
+  <!-- Typography -->
+  <text x="450" y="200" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#665F55" letter-spacing="10">LOVE LASA</text>
+  <text x="450" y="235" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#8A8073" letter-spacing="6">HANDCRAFTED EDITORIAL</text>
+  <text x="450" y="1480" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="400" fill="#665F55" letter-spacing="5">AUTUMN / WINTER COLLECTION</text>
+  <text x="450" y="1515" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="300" fill="#8A8073" letter-spacing="3">9 : 16 VERTICAL</text>
 </svg>

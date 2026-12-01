@@ -1,9 +1,40 @@
 <svg width="800" height="1067" viewBox="0 0 800 1067" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="1067" fill="#F3F3F3"/>
-  <rect x="250" y="380" width="300" height="400" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M400 450L350 530H450L400 450Z" stroke="#BBBBBB" stroke-width="2" fill="none"/>
-  <circle cx="430" cy="480" r="15" fill="#BBBBBB"/>
-  <path d="M300 700L380 600L450 670L500 620L550 700H300Z" fill="#E2E2E2"/>
-  <text x="50%" y="750" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#888888" letter-spacing="3">PLACEHOLDER IMAGE</text>
-  <text x="50%" y="780" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#AAAAAA" letter-spacing="1">3 : 4 PORTRAIT</text>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE7E2"/>
+      <stop offset="50%" stop-color="#DFDAD3"/>
+      <stop offset="100%" stop-color="#D5CFC7"/>
+    </linearGradient>
+    <linearGradient id="silhouetteGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#C2BCB3" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#B0A99E" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full Bleed Luxury Warm Stone Canvas -->
+  <rect width="800" height="1067" fill="url(#bgGrad)"/>
+
+  <!-- Architectural Background Texture Lines -->
+  <line x1="80" y1="0" x2="80" y2="1067" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/>
+  <line x1="720" y1="0" x2="720" y2="1067" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5"/>
+  <line x1="0" y1="180" x2="800" y2="180" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="0" y1="880" x2="800" y2="880" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5"/>
+
+  <!-- Outer Editorial Border -->
+  <rect x="40" y="40" width="720" height="987" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5" fill="none"/>
+
+  <!-- Minimalist High-Fashion Tailoring Silhouette -->
+  <!-- Head & Neck -->
+  <circle cx="400" cy="340" r="75" fill="url(#silhouetteGrad)"/>
+  <path d="M380 415H420V480H380V415Z" fill="url(#silhouetteGrad)"/>
+  <!-- Sculptural Coat / Shoulders spanning full width -->
+  <path d="M400 480L220 540L140 850L240 890L290 690L370 940H430L510 690L560 890L660 850L580 540L400 480Z" fill="url(#silhouetteGrad)"/>
+  <!-- Draped Gown / Overcoat Hem -->
+  <path d="M220 860L240 1067H560L580 860L400 890L220 860Z" fill="url(#silhouetteGrad)"/>
+
+  <!-- Luxury Brand & Spec Typography -->
+  <text x="400" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#6E675F" letter-spacing="8">LOVE LASA</text>
+  <text x="400" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#8C847B" letter-spacing="4">ATELIER EDITORIAL</text>
+  <text x="400" y="960" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" fill="#6E675F" letter-spacing="4">HANDCRAFTED LUXURY</text>
+  <text x="400" y="985" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="300" fill="#8C847B" letter-spacing="2">3 : 4 PORTRAIT</text>
 </svg>

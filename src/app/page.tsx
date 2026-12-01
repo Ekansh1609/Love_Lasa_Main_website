@@ -27,8 +27,8 @@ export default function HomePage() {
       {/* 5. Editorial Columns 2 (Full Bleed, 0px gap, 9:16 aspect ratio) */}
       <EditorialColumns items={EDITORIAL_COLUMNS_2} />
 
-      {/* 6. Subtle Spacer Matching Live Site (37px) */}
-      <div className="w-full h-[37px]" />
+      {/* Vertical spacer before Value Propositions */}
+      <div className="w-full h-[2.3125rem]" />
 
       {/* 7. Value Propositions (3-Column White Background + 1px Divider) */}
       <ValueProps />

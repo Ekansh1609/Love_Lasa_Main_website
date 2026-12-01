@@ -21,7 +21,6 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([
-    // Start with 1 default item for instant realistic demo
     {
       id: "lorem-ipsum-dolor-coat-M",
       product: {
@@ -56,15 +55,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const toggleCart = () => setIsCartOpen((prev) => !prev);
 
   const addToCart = (product: Product, selectedSize: string = "M") => {
-    const itemKey = `${product.id}-${selectedSize}`;
+    const safeSize = selectedSize.trim().slice(0, 12) || "M";
+    const itemKey = `${product.id}-${safeSize}`;
     setItems((prevItems) => {
       const existing = prevItems.find((item) => item.id === itemKey);
       if (existing) {
         return prevItems.map((item) =>
-          item.id === itemKey ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === itemKey
+            ? { ...item, quantity: Math.min(item.quantity + 1, 99) }
+            : item
         );
       }
-      return [...prevItems, { id: itemKey, product, quantity: 1, selectedSize }];
+      return [...prevItems, { id: itemKey, product, quantity: 1, selectedSize: safeSize }];
     });
     setIsCartOpen(true);
   };
@@ -74,12 +76,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (id: string, delta: number) => {
+    if (!Number.isInteger(delta)) return;
     setItems((prev) =>
       prev
         .map((item) => {
           if (item.id === id) {
             const newQty = item.quantity + delta;
-            return newQty > 0 ? { ...item, quantity: newQty } : null;
+            return newQty > 0 ? { ...item, quantity: Math.min(newQty, 99) } : null;
           }
           return item;
         })

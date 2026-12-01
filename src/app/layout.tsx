@@ -24,7 +24,7 @@ const newsreader = Newsreader({
 const redHatText = Red_Hat_Text({
   variable: "--font-red-hat-text",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
