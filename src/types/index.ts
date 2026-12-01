@@ -1,3 +1,5 @@
+export type ProductSize = "XS" | "S" | "M" | "L" | "XL";
+
 export interface Product {
   id: string;
   title: string;
@@ -6,8 +8,15 @@ export interface Product {
   href: string;
   primaryImage: string;
   secondaryHoverImage?: string;
+  images?: string[];
   alt: string;
   category?: string;
+  sizes?: ProductSize[];
+  description?: string[];
+  shippingInfo?: string;
+  sizeNote?: string;
+  featured?: boolean;
+  createdAt?: number;
 }
 
 export interface CartItem {

@@ -1,4 +1,5 @@
-import { Product, EditorialItem, ValueProp, NavLink, MegaMenuData } from "@/types";
+import { EditorialItem, ValueProp, NavLink, MegaMenuData } from "@/types";
+import { ALL_PRODUCTS } from "@/data/products";
 
 export const SITE_METADATA = {
   brandName: "LOVE LASA",
@@ -17,55 +18,14 @@ export const HERO_DATA = {
   link: "/products/lorem-ipsum-dolor-coat",
 };
 
-export const FEATURED_PRODUCTS_GRID_1: Product[] = [
-  {
-    id: "lorem-ipsum-dolor-coat",
-    title: "Lorem Ipsum Dolor Coat",
-    price: "Rs. 65,000.00",
-    priceNumber: 65000,
-    href: "/products/lorem-ipsum-dolor-coat",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Lorem ipsum dolor coat placeholder",
-    category: "Coats & Jackets",
-  },
-  {
-    id: "consectetur-adipiscing-denim",
-    title: "Consectetur Adipiscing Denim",
-    price: "Rs. 45,000.00",
-    priceNumber: 45000,
-    href: "/products/consectetur-adipiscing-denim",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Consectetur adipiscing denim placeholder",
-    category: "Trousers",
-  },
-  {
-    id: "sed-do-eiusmod-jacket",
-    title: "Sed Do Eiusmod Jacket",
-    price: "Rs. 68,500.00",
-    priceNumber: 68500,
-    href: "/products/sed-do-eiusmod-jacket",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Sed do eiusmod jacket placeholder",
-    category: "Coats & Jackets",
-  },
-  {
-    id: "tempor-incididunt-skirt",
-    title: "Tempor Incididunt Skirt",
-    price: "Rs. 27,500.00",
-    priceNumber: 27500,
-    href: "/products/tempor-incididunt-skirt",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Tempor incididunt skirt placeholder",
-    category: "Skirts",
-  },
-];
+export const FEATURED_PRODUCTS_GRID_1 = ALL_PRODUCTS.slice(0, 4);
 
 export const EDITORIAL_COLUMNS_1: EditorialItem[] = [
   {
     id: "ed-1",
     title: '"lorem ipsum dolor sit amet"',
     subtitle: "Lorem Ipsum",
-    href: "/collections/coats-jackets",
+    href: "/collections/all-products",
     image: "/placeholder-editorial.svg",
     alt: "Lorem ipsum editorial placeholder",
   },
@@ -73,54 +33,13 @@ export const EDITORIAL_COLUMNS_1: EditorialItem[] = [
     id: "ed-2",
     title: '"consectetur adipiscing elit"',
     subtitle: "Consectetur",
-    href: "/products/consectetur-adipiscing-shawl",
+    href: "/products/consectetur-adipiscing-denim",
     image: "/placeholder-editorial.svg",
     alt: "Consectetur editorial placeholder",
   },
 ];
 
-export const FEATURED_PRODUCTS_GRID_2: Product[] = [
-  {
-    id: "ut-labore-et-dolore-dress",
-    title: "Ut Labore Et Dolore Dress",
-    price: "Rs. 52,500.00",
-    priceNumber: 52500,
-    href: "/products/ut-labore-et-dolore-dress",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Ut labore et dolore dress placeholder",
-    category: "Dresses",
-  },
-  {
-    id: "magna-aliqua-mini-dress",
-    title: "Magna Aliqua Mini Dress",
-    price: "Rs. 55,300.00",
-    priceNumber: 55300,
-    href: "/products/magna-aliqua-mini-dress",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Magna aliqua mini dress placeholder",
-    category: "Dresses",
-  },
-  {
-    id: "duis-aute-irure-jacket",
-    title: "Duis Aute Irure Jacket",
-    price: "Rs. 52,500.00",
-    priceNumber: 52500,
-    href: "/products/duis-aute-irure-jacket",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Duis aute irure jacket placeholder",
-    category: "Coats & Jackets",
-  },
-  {
-    id: "reprehenderit-voluptate-top",
-    title: "Reprehenderit Voluptate Top",
-    price: "Rs. 37,500.00",
-    priceNumber: 37500,
-    href: "/products/reprehenderit-voluptate-top",
-    primaryImage: "/placeholder-portrait.svg",
-    alt: "Reprehenderit voluptate top placeholder",
-    category: "Tops",
-  },
-];
+export const FEATURED_PRODUCTS_GRID_2 = ALL_PRODUCTS.slice(4, 8);
 
 export const EDITORIAL_COLUMNS_2: EditorialItem[] = [
   {
@@ -179,44 +98,14 @@ export const MEGA_MENU_DATA: MegaMenuData = {
     { label: "Shop All", href: "/collections/all-products" },
     { label: "Made to Order", href: "/pages/made-to-order" },
   ],
-  featuredProducts: [
-    {
-      id: "lorem-featured-1",
-      title: "Lorem Ipsum Gown",
-      price: "Rs. 95,000.00",
-      priceNumber: 95000,
-      href: "/products/lorem-ipsum-gown",
-      primaryImage: "/placeholder-portrait.svg",
-      alt: "Lorem Ipsum Gown",
-      category: "Gowns",
-    },
-    {
-      id: "lorem-featured-2",
-      title: "Consectetur Shirt",
-      price: "Rs. 32,500.00",
-      priceNumber: 32500,
-      href: "/products/consectetur-shirt",
-      primaryImage: "/placeholder-portrait.svg",
-      alt: "Consectetur Shirt",
-      category: "Shirts",
-    },
-    {
-      id: "lorem-featured-3",
-      title: "Adipiscing Top",
-      price: "Rs. 37,500.00",
-      priceNumber: 37500,
-      href: "/products/adipiscing-top",
-      primaryImage: "/placeholder-portrait.svg",
-      alt: "Adipiscing Top",
-      category: "Tops",
-    },
-  ],
+  featuredProducts: ALL_PRODUCTS.slice(0, 3),
 };
 
 export const FOOTER_COLUMNS = [
   {
     title: "Customer Care",
     links: [
+      { label: "All Products", href: "/collections/all-products" },
       { label: "Returns & Exchanges", href: "/pages/returns-exchanges" },
       { label: "Shipping", href: "/pages/shipping" },
       { label: "Size Guide", href: "/pages/size-guide" },
