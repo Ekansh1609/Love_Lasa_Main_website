@@ -1,0 +1,9 @@
+<svg width="900" height="1600" viewBox="0 0 900 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1600" fill="#EAEAEA"/>
+  <rect x="250" y="600" width="400" height="400" stroke="#CCCCCC" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M450 680L380 780H520L450 680Z" stroke="#BBBBBB" stroke-width="2" fill="none"/>
+  <circle cx="490" cy="720" r="18" fill="#BBBBBB"/>
+  <path d="M300 950L400 830L480 910L540 850L600 950H300Z" fill="#D8D8D8"/>
+  <text x="50%" y="1030" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#777777" letter-spacing="4">EDITORIAL PLACEHOLDER</text>
+  <text x="50%" y="1065" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#999999" letter-spacing="2">9 : 16 RATIO</text>
+</svg>
