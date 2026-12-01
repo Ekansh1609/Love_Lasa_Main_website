@@ -4,23 +4,14 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
-import {
-  FEATURED_PRODUCTS_GRID_1,
-  FEATURED_PRODUCTS_GRID_2,
-  MEGA_MENU_DATA,
-} from "@/data/siteData";
-import { Product } from "@/types";
+import { ALL_PRODUCTS } from "@/data/products";
 
 interface SearchModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const ALL_SEARCH_PRODUCTS: Product[] = [
-  ...FEATURED_PRODUCTS_GRID_1,
-  ...FEATURED_PRODUCTS_GRID_2,
-  ...MEGA_MENU_DATA.featuredProducts,
-];
+const ALL_SEARCH_PRODUCTS = ALL_PRODUCTS;
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
