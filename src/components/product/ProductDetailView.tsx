@@ -103,7 +103,7 @@ export function ProductDetailView({
   };
 
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-[var(--background)]">
       {/* Main 50/50 Product Split */}
       <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-0 items-start">
         {/* Mobile Swipeable Gallery (< 768px) */}
@@ -188,7 +188,7 @@ export function ProductDetailView({
         </div>
 
         {/* Right Column: Sticky Product Details */}
-        <div className="w-full md:sticky md:top-[5rem] md:self-start px-[var(--fluid-gutter)] py-[2rem] md:py-[3.5rem]">
+        <div className="w-full md:sticky md:top-[3.5rem] md:self-start px-[var(--fluid-gutter)] py-[2rem] md:py-[3.5rem]">
           <div className="w-full max-w-[26rem] mx-auto">
             <h1 className="text-fluid-lg font-serif font-normal text-black leading-[1.3]">
               {product.title}
@@ -391,7 +391,7 @@ export function ProductDetailView({
 
       {/* Related Products ("You may also like") */}
       {relatedProducts.length > 0 && (
-        <section className="w-full bg-white py-[var(--fluid-section-py)] px-[var(--fluid-gutter)] border-t border-[#e6e6e6]">
+        <section className="w-full bg-[var(--background)] py-[var(--fluid-section-py)] px-[var(--fluid-gutter)] border-t border-[var(--color-border)]">
           <h2 className="text-fluid-lg font-serif font-normal text-black text-center mb-[2rem] md:mb-[2.5rem]">
             You may also like
           </h2>

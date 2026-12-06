@@ -4,7 +4,7 @@ import { VALUE_PROPS } from "@/data/siteData";
 export function ValueProps() {
   return (
     <>
-      <section className="w-full bg-[#ffffff] py-[var(--fluid-section-py)] m-0">
+      <section className="w-full bg-[var(--background)] py-[var(--fluid-section-py)] m-0">
         <div className="w-full px-[var(--fluid-gutter)]">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[1.75rem] md:gap-[2.5rem] lg:gap-[3.5rem] text-center">
             {VALUE_PROPS.map((prop, idx) => (

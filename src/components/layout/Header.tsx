@@ -1,60 +1,36 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { Search, User, ChevronDown } from "lucide-react";
-import { NAV_LINKS, SITE_METADATA } from "@/data/siteData";
+import { Search, User, Heart } from "lucide-react";
+import { NAV_LINKS } from "@/data/siteData";
 import { useCart } from "@/context/CartContext";
 import { MegaMenu } from "./MegaMenu";
 import { MobileDrawer } from "./MobileDrawer";
 import { SearchModal } from "../search/SearchModal";
+import { LoveLasaWordmark } from "../ui/LoveLasaWordmark";
 
 export function Header() {
   const { totalCount, openCart } = useCart();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [currency, setCurrency] = useState("INR");
-
-  const moreDropdownRef = useRef<HTMLDivElement>(null);
-
-  // Close 'More' dropdown when clicking outside
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (
-        moreDropdownRef.current &&
-        !moreDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsMoreOpen(false);
-      }
-    };
-
-    if (isMoreOpen) {
-      document.addEventListener("click", handleOutsideClick);
-    }
-    return () => {
-      document.removeEventListener("click", handleOutsideClick);
-    };
-  }, [isMoreOpen]);
-
-  // Primary links for tablet (first 4) + overflow links (5 & 6)
-  const primaryLinks = NAV_LINKS.slice(0, 4);
-  const overflowLinks = NAV_LINKS.slice(4);
 
   return (
     <>
-      <header className="sticky top-0 left-0 w-full z-40 bg-white h-[3.75rem] md:h-[5rem] transition-all duration-200">
+      <header className="sticky top-0 left-0 w-full z-40 bg-[#f5efe4] h-[3rem] md:h-[3.5rem] transition-all duration-200 border-b border-[var(--color-border)]/60">
         <div className="w-full h-full px-[var(--fluid-gutter)] flex items-center justify-between">
           {/* Left Section: Mobile Menu & Search OR Desktop Navigation */}
-          <div className="flex items-center gap-[0.25rem] sm:gap-[0.5rem] flex-1">
+          <div className="flex items-center gap-[0.25rem] flex-1">
             {/* Mobile Hamburger */}
             <button
+              type="button"
               onClick={() => setIsMobileDrawerOpen(true)}
-              className="md:hidden w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="md:hidden w-[2.25rem] h-[2.25rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open navigation menu"
             >
-              <svg className="w-[1.25rem] h-[1.25rem]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg className="w-[1rem] h-[1rem]" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M3 6.5H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                 <path d="M3 13.5H17" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
               </svg>
@@ -62,27 +38,27 @@ export function Header() {
 
             {/* Mobile Search Button */}
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="md:hidden w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="md:hidden w-[2.25rem] h-[2.25rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Search"
             >
-              <Search className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
+              <Search className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
             </button>
 
-            {/* Primary Navigation */}
-            <nav className="hidden md:flex items-center gap-x-[1.125rem] group/nav">
-              {/* Primary Links */}
-              {primaryLinks.map((link) => {
+            {/* Primary Navigation: HOME | SHOP | ARTISANS | STORY */}
+            <nav className="hidden md:flex items-center gap-x-[0.875rem] group/nav">
+              {NAV_LINKS.map((link) => {
                 if (link.hasMegaMenu) {
                   return (
                     <div
                       key={link.label}
-                      className="relative h-[5rem] flex items-center"
+                      className="relative h-[3.5rem] flex items-center"
                       onMouseEnter={() => setIsMegaMenuOpen(true)}
                     >
                       <Link
                         href={link.href}
-                        className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
+                        className="text-[0.72rem] font-normal text-black transition-opacity duration-150 font-sans uppercase tracking-[0.12em] leading-none min-h-[2.25rem] px-[0.375rem] -mx-[0.375rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
                       >
                         {link.label}
                       </Link>
@@ -94,85 +70,34 @@ export function Header() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
+                    className="text-[0.72rem] font-normal text-black transition-opacity duration-150 font-sans uppercase tracking-[0.12em] leading-none min-h-[2.25rem] px-[0.375rem] -mx-[0.375rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
                   >
                     {link.label}
                   </Link>
                 );
               })}
-
-              {/* Extended Links on Desktop */}
-              <div className="hidden xl:flex items-center gap-x-[1.125rem]">
-                {overflowLinks.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    className="text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] flex items-center whitespace-nowrap group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70"
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              {/* Tablet 'More' Dropdown */}
-              <div
-                ref={moreDropdownRef}
-                className="relative xl:hidden h-[5rem] flex items-center"
-              >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsMoreOpen((prev) => !prev);
-                  }}
-                  className="flex items-center gap-[0.25rem] text-fluid-sm font-normal lg:font-medium text-black transition-opacity duration-150 font-sans normal-case leading-[1.67] min-h-[2.75rem] px-[0.5rem] -mx-[0.5rem] whitespace-nowrap cursor-pointer group-hover/nav:hover:opacity-100 group-hover/nav:opacity-70 select-none"
-                  aria-expanded={isMoreOpen}
-                >
-                  <span>More</span>
-                  <ChevronDown
-                    strokeWidth={1.35}
-                    className={`w-[0.875rem] h-[0.875rem] text-[#666] transition-transform duration-200 ${
-                      isMoreOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {isMoreOpen && (
-                  <div className="absolute top-[4.25rem] left-0 bg-white border border-[#e6e6e6] shadow-xl py-[0.5rem] min-w-[10.625rem] z-50 animate-in fade-in zoom-in-95 duration-150">
-                    {overflowLinks.map((link) => (
-                      <Link
-                        key={link.label}
-                        href={link.href}
-                        onClick={() => setIsMoreOpen(false)}
-                        className="block px-[1rem] py-[0.5rem] text-fluid-sm text-black hover:bg-[#f7f7f7] font-sans"
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
             </nav>
           </div>
 
-          {/* Center: Brand Wordmark */}
+          {/* Center: Love Lasa Logo */}
           <div className="shrink-0 text-center">
             <Link
               href="/"
-              className="text-fluid-md md:text-fluid-lg font-bold tracking-[0.06em] uppercase text-black inline-block py-[0.5rem] font-sans whitespace-nowrap"
+              aria-label="Love Lasa Home"
+              className="inline-flex items-center justify-center py-[0.125rem] hover:opacity-85 transition-opacity"
             >
-              {SITE_METADATA.brandName}
+              <LoveLasaWordmark priority className="h-[1.45rem] md:h-[1.75rem] w-auto" />
             </Link>
           </div>
 
-          {/* Right Section: Currency, Search, Account, Cart */}
-          <div className="flex items-center justify-end gap-[0.25rem] sm:gap-[0.5rem] lg:gap-[0.75rem] flex-1">
-            {/* Currency Selector */}
-            <div className="hidden md:flex items-center text-fluid-xs text-black mr-[0.25rem]">
+          {/* Right Section: Compact Currency + Search, Account, Wishlist, Cart Icons */}
+          <div className="flex items-center justify-end gap-[0.125rem] sm:gap-[0.25rem] flex-1">
+            {/* Currency Selector (matched to icon scale) */}
+            <div className="hidden md:flex items-center text-[0.6875rem] text-black mr-[0.25rem]">
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="bg-transparent border-0 py-[0.25rem] pl-[0.25rem] pr-[0.5rem] text-black text-fluid-xs font-sans uppercase cursor-pointer focus:outline-none"
+                className="bg-transparent border-0 py-0 pl-[0.25rem] pr-[0.25rem] text-black text-[0.6875rem] leading-none font-sans uppercase cursor-pointer focus:outline-none"
                 aria-label="Select currency"
               >
                 <option value="INR">INR</option>
@@ -184,33 +109,44 @@ export function Header() {
 
             {/* Search Icon */}
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="hidden md:flex w-[2.75rem] h-[2.75rem] items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="hidden md:flex w-[1.875rem] h-[1.875rem] items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open search dialog"
             >
-              <Search className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
+              <Search className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
             </button>
 
             {/* Account Link */}
             <Link
               href="/account"
-              className="w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity"
+              className="w-[1.875rem] h-[1.875rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity"
               aria-label="Account login"
             >
-              <User className="w-[1.375rem] h-[1.375rem]" strokeWidth={1.35} />
+              <User className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
+            </Link>
+
+            {/* Wishlist Link */}
+            <Link
+              href="/collections/all-products"
+              className="hidden sm:flex w-[1.875rem] h-[1.875rem] items-center justify-center text-black hover:opacity-70 transition-opacity"
+              aria-label="Wishlist"
+            >
+              <Heart className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
             </Link>
 
             {/* Cart Button */}
             <button
+              type="button"
               onClick={openCart}
-              className="relative w-[2.75rem] h-[2.75rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
+              className="relative w-[1.875rem] h-[1.875rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity cursor-pointer"
               aria-label="Open cart drawer"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="w-[1.4375rem] h-[1.4375rem]"
+                className="w-[1rem] h-[1rem]"
               >
                 <path
                   stroke="currentColor"
@@ -223,7 +159,7 @@ export function Header() {
 
               {/* Cart Badge */}
               {totalCount > 0 && (
-                <span className="absolute top-[0.1875rem] right-[0.0625rem] w-[1.2rem] h-[1.2rem] bg-black text-white text-[0.65rem] rounded-full flex items-center justify-center font-normal leading-none pointer-events-none">
+                <span className="absolute top-[0.0625rem] right-0 w-[0.875rem] h-[0.875rem] bg-black text-[#f5efe4] text-[0.525rem] rounded-full flex items-center justify-center font-normal leading-none pointer-events-none">
                   {totalCount}
                 </span>
               )}

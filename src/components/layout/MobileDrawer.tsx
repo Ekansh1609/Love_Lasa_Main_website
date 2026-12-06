@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { X, ChevronDown } from "lucide-react";
-import { NAV_LINKS, MEGA_MENU_DATA, SITE_METADATA } from "@/data/siteData";
+import { NAV_LINKS, MEGA_MENU_DATA } from "@/data/siteData";
+import { LoveLasaWordmark } from "../ui/LoveLasaWordmark";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -52,12 +53,12 @@ export function MobileDrawer({
       />
 
       {/* Drawer Panel */}
-      <div className="relative w-[95vw] max-w-[25rem] bg-white h-full shadow-2xl flex flex-col z-20 animate-in slide-in-from-left duration-200">
+      <div className="relative w-[95vw] max-w-[25rem] bg-[var(--background)] h-full shadow-2xl flex flex-col z-20 animate-in slide-in-from-left duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between px-[1.5rem] py-[1rem] border-b border-[#f0f0f0]">
-          <span className="text-fluid-sm font-semibold tracking-normal uppercase text-black font-sans">
-            {SITE_METADATA.brandName}
-          </span>
+        <div className="flex items-center justify-between px-[1.5rem] py-[1rem] border-b border-[var(--color-border)] bg-[#f5efe4]">
+          <Link href="/" onClick={onClose} aria-label="Love Lasa Home">
+            <LoveLasaWordmark className="h-[1.35rem] w-auto" />
+          </Link>
           <button
             type="button"
             onClick={onClose}

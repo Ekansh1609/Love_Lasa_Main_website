@@ -66,7 +66,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       />
 
       {/* Centered Modal Container */}
-      <div className="relative w-full sm:w-[66vw] max-w-[44rem] bg-white shadow-2xl z-10 overflow-hidden animate-in zoom-in-95 duration-300 ease-out border border-[#e6e6e6]">
+      <div className="relative w-full sm:w-[66vw] max-w-[44rem] bg-[var(--background)] shadow-2xl z-10 overflow-hidden animate-in zoom-in-95 duration-300 ease-out border border-[var(--color-border)]">
         <div className="p-[1.5rem] md:p-[2rem]">
           {/* Search Input Bar */}
           <div className="flex items-center justify-between pb-[1rem] border-b border-black">

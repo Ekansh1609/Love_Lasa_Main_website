@@ -78,7 +78,7 @@ export function NewsletterModal() {
       />
 
       {/* Dialog */}
-      <div className="relative w-full max-w-[44rem] bg-white shadow-2xl z-10 overflow-hidden grid grid-cols-1 md:grid-cols-2 animate-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-[44rem] bg-[var(--background)] shadow-2xl z-10 overflow-hidden grid grid-cols-1 md:grid-cols-2 animate-in zoom-in-95 duration-300">
         {/* Close Button */}
         <button
           type="button"

@@ -4,14 +4,15 @@
   --font-sans: var(--font-red-hat-text), sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-heading: var(--font-cabin), sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
 :root {
-  --background: #ffffff;
+  --background: #FAF6EE;
   --foreground: #000000;
-  --color-border: #e6e6e6;
+  --color-border: #E5DEC9;
   --color-muted: #666666;
-  --color-subtle-bg: #f9f9f9;
+  --color-subtle-bg: #F3EDE0;
 
   /* Fluid layout & component tokens driven by viewport-proportional root rem scale */
   --fluid-gutter: clamp(1rem, 2.5vw, 3.25rem);
