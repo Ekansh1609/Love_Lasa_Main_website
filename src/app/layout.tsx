@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cabin, Newsreader, Red_Hat_Text } from "next/font/google";
+import { Cabin, Newsreader, Red_Hat_Text, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -27,10 +27,16 @@ const redHatText = Red_Hat_Text({
   weight: ["400", "500", "600", "700"],
 });
 
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
 export const metadata: Metadata = {
-  title: "LOVE LASA | Handcrafted Luxury Pret-a-Porter",
+  title: "Love Lasa | Handcrafted Luxury Pret-a-Porter",
   description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    "Contemporary Indian craft rooted in Kalamkari and handwoven silhouettes for everyday wardrobes.",
 };
 
 export default function RootLayout({
@@ -41,9 +47,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cabin.variable} ${newsreader.variable} ${redHatText.variable} h-full antialiased`}
+      className={`${cabin.variable} ${newsreader.variable} ${redHatText.variable} ${greatVibes.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-white text-black selection:bg-black selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-[var(--background)] text-black selection:bg-black selection:text-[#FAF6EE]">
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>

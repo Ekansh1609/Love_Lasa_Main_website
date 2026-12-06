@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { Product, ProductSize } from "@/types";
 import { DEFAULT_PRODUCT_SIZES } from "@/data/products";
@@ -26,6 +28,9 @@ interface AllProductsViewProps {
 }
 
 export function AllProductsView({ products }: AllProductsViewProps) {
+  const searchParams = useSearchParams();
+  const activeCategory = searchParams.get("category")?.trim() || "";
+
   const [selectedSizes, setSelectedSizes] = useState<ProductSize[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [isSizeOpen, setIsSizeOpen] = useState(false);
@@ -68,10 +73,16 @@ export function AllProductsView({ products }: AllProductsViewProps) {
   };
 
   const filteredAndSorted = useMemo(() => {
+    const byCategory = activeCategory
+      ? products.filter(
+          (p) => p.category?.toLowerCase() === activeCategory.toLowerCase()
+        )
+      : products;
+
     const filtered =
       selectedSizes.length === 0
-        ? products
-        : products.filter((p) => {
+        ? byCategory
+        : byCategory.filter((p) => {
             const pSizes = p.sizes ?? DEFAULT_PRODUCT_SIZES;
             return selectedSizes.some((s) => pSizes.includes(s));
           });
@@ -90,27 +101,39 @@ export function AllProductsView({ products }: AllProductsViewProps) {
       default:
         return copy;
     }
-  }, [products, selectedSizes, sortBy]);
+  }, [products, activeCategory, selectedSizes, sortBy]);
 
   return (
-    <section className="w-full bg-white pt-[1.5rem] md:pt-[2.5rem] pb-[var(--fluid-section-py)]">
+    <section className="w-full bg-[var(--background)] pt-[1.5rem] md:pt-[2.5rem] pb-[var(--fluid-section-py)]">
       {/* Top 1px Divider */}
       <div className="w-full h-[1px] bg-[#e6e6e6]" />
 
       {/* Filter, Item Count & Sort Bar */}
       <div className="w-full px-[var(--fluid-gutter)] py-[1rem]">
         {/* Mobile Filter Trigger (< 768px) */}
-        <div className="flex md:hidden items-center justify-between">
-          <button
-            type="button"
-            onClick={() => setIsMobileFilterOpen(true)}
-            className="flex items-center gap-[0.5rem] text-fluid-xs uppercase tracking-[0.06em] text-black font-sans py-[0.375rem] cursor-pointer"
-          >
-            <SlidersHorizontal className="w-[0.95rem] h-[0.95rem]" strokeWidth={1.5} />
-            <span>
-              Filter{selectedSizes.length > 0 ? ` (${selectedSizes.length})` : ""}
-            </span>
-          </button>
+        <div className="flex md:hidden items-center justify-between gap-[0.5rem]">
+          <div className="flex items-center gap-[0.625rem]">
+            <button
+              type="button"
+              onClick={() => setIsMobileFilterOpen(true)}
+              className="flex items-center gap-[0.5rem] text-fluid-xs uppercase tracking-[0.06em] text-black font-sans py-[0.375rem] cursor-pointer"
+            >
+              <SlidersHorizontal className="w-[0.95rem] h-[0.95rem]" strokeWidth={1.5} />
+              <span>
+                Filter{selectedSizes.length > 0 ? ` (${selectedSizes.length})` : ""}
+              </span>
+            </button>
+            {activeCategory && (
+              <Link
+                href="/collections/all-products"
+                className="inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.15rem] bg-[#EFE9DC] text-black text-fluid-2xs font-sans"
+                aria-label={`Clear ${activeCategory} filter`}
+              >
+                <span>{activeCategory}</span>
+                <X className="w-[0.7rem] h-[0.7rem]" strokeWidth={1.5} />
+              </Link>
+            )}
+          </div>
           <span className="text-fluid-2xs text-[#666] font-sans">
             {filteredAndSorted.length} {filteredAndSorted.length === 1 ? "item" : "items"}
           </span>
@@ -118,8 +141,9 @@ export function AllProductsView({ products }: AllProductsViewProps) {
 
         {/* Desktop & Tablet Filter/Sort Bar (>= 768px) */}
         <div className="hidden md:flex items-center justify-between">
-          {/* Left: Size Filter Popover */}
-          <div ref={sizeRef} className="relative">
+          {/* Left: Size Filter Popover + Optional Active Category Chip */}
+          <div className="flex items-center gap-[1rem]">
+            <div ref={sizeRef} className="relative">
             <button
               type="button"
               onClick={(e) => {
@@ -177,6 +201,18 @@ export function AllProductsView({ products }: AllProductsViewProps) {
                   })}
                 </div>
               </div>
+            )}
+            </div>
+
+            {activeCategory && (
+              <Link
+                href="/collections/all-products"
+                className="inline-flex items-center gap-[0.375rem] px-[0.625rem] py-[0.2rem] bg-[#EFE9DC] text-black text-fluid-2xs font-sans hover:bg-black hover:text-[#FAF6EE] transition-colors"
+                aria-label={`Clear ${activeCategory} filter`}
+              >
+                <span>{activeCategory}</span>
+                <X className="w-[0.75rem] h-[0.75rem]" strokeWidth={1.5} />
+              </Link>
             )}
           </div>
 

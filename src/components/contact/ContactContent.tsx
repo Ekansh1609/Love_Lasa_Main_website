@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export function ContactContent() {
   return (
-    <section className="w-full bg-white py-[var(--fluid-section-py)]">
+    <section className="w-full bg-[var(--background)] py-[var(--fluid-section-py)]">
       {/* Fluid two-column editorial contact grid */}
       <div className="w-full px-[var(--fluid-gutter)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-y-[2.25rem] md:gap-y-[3rem] gap-x-[1.5rem] lg:gap-x-[1.875rem] items-start">

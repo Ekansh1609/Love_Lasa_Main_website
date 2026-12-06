@@ -76,32 +76,34 @@ export const VALUE_PROPS: ValueProp[] = [
 ];
 
 export const NAV_LINKS: NavLink[] = [
+  { label: "Home", href: "/" },
   { label: "Shop", href: "/collections/all-products", hasMegaMenu: true },
-  { label: "Retailers", href: "/pages/retailers" },
-  { label: "Press", href: "/pages/press" },
-  { label: "About", href: "/pages/about" },
-  { label: "Odhani", href: "/pages/odhani" },
-  { label: "Handwoven Wool", href: "/collections/aw-edit" },
+  { label: "Artisans", href: "/pages/artisans" },
+  { label: "Story", href: "/pages/about" },
 ];
 
 export const MEGA_MENU_DATA: MegaMenuData = {
   categories: [
-    { label: "New In", href: "/collections/new-product-grid-2026" },
-    { label: "Handwoven", href: "/collections/khadi-collection" },
-    { label: "Skirts", href: "/collections/skirts" },
-    { label: "Dresses", href: "/collections/dresses" },
-    { label: "Tops", href: "/collections/tops" },
-    { label: "Trousers", href: "/collections/pants" },
-    { label: "Coats & Jackets", href: "/collections/coats-jackets" },
-    { label: "Shirts", href: "/collections/shirts" },
-    { label: "Jewellery", href: "/collections/jewellery" },
     { label: "Shop All", href: "/collections/all-products" },
-    { label: "Made to Order", href: "/pages/made-to-order" },
+    { label: "Coats & Jackets", href: "/collections/all-products?category=Coats+%26+Jackets" },
+    { label: "Dresses", href: "/collections/all-products?category=Dresses" },
+    { label: "Tops", href: "/collections/all-products?category=Tops" },
+    { label: "Trousers", href: "/collections/all-products?category=Trousers" },
+    { label: "Skirts", href: "/collections/all-products?category=Skirts" },
   ],
   featuredProducts: ALL_PRODUCTS.slice(0, 3),
 };
 
 export const FOOTER_COLUMNS = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Shop", href: "/collections/all-products" },
+      { label: "Artisans", href: "/pages/artisans" },
+      { label: "Story", href: "/pages/about" },
+    ],
+  },
   {
     title: "Customer Care",
     links: [
@@ -110,17 +112,6 @@ export const FOOTER_COLUMNS = [
       { label: "Shipping", href: "/pages/shipping" },
       { label: "Size Guide", href: "/pages/size-guide" },
       { label: "Contact", href: "/pages/contact" },
-      { label: "Repair Service", href: "/pages/repair-service" },
-      { label: "Made to Order", href: "/pages/made-to-order" },
-      { label: "Blogs", href: "/blogs/news" },
-    ],
-  },
-  {
-    title: "About & Legal",
-    links: [
-      { label: "Sustainability", href: "/pages/sustainability" },
-      { label: "Privacy Policy", href: "/policies/privacy-policy" },
-      { label: "Terms of Service", href: "/policies/terms-of-service" },
     ],
   },
 ];

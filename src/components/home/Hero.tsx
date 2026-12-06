@@ -7,7 +7,7 @@ import { HERO_DATA } from "@/data/siteData";
 
 export function Hero() {
   return (
-    <section className="w-full m-0 p-0 overflow-hidden bg-white">
+    <section className="w-full m-0 p-0 overflow-hidden bg-[var(--background)]">
       {/* Two-column editorial split on tablet/desktop, stacked on mobile */}
       <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-0">
         {/* Left Column */}

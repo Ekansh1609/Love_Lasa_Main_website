@@ -62,7 +62,7 @@ export function CartDrawer() {
       />
 
       {/* Drawer Panel */}
-      <div className="relative w-full max-w-[95vw] sm:w-[26rem] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-240 ease-out">
+      <div className="relative w-full max-w-[95vw] sm:w-[26rem] bg-[var(--background)] h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-240 ease-out">
         {/* Header */}
         <div className="flex items-center justify-between px-[1.5rem] py-[1.25rem] border-b border-[#e6e6e6]">
           <div className="flex items-center gap-[0.5rem]">
