@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Product } from "@/types";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 interface ProductCardProps {
   product: Product;
@@ -17,6 +18,11 @@ export function ProductCard({ product }: ProductCardProps) {
           fill
           sizes="(max-width: 749px) 50vw, (max-width: 989px) 33vw, 25vw"
           className="object-cover object-center w-full h-full block"
+        />
+        <PlaceholderSpecBadge
+          src={product.primaryImage}
+          ratio="3:4 (4:5 source)"
+          dimensions="1600 × 2000 px"
         />
 
         {/* Hover Product Metadata Overlay */}

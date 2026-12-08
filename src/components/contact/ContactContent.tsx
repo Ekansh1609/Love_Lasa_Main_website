@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 export function ContactContent() {
   return (
@@ -17,6 +18,11 @@ export function ContactContent() {
                 priority
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-landscape.svg"
+                ratio="3:2"
+                dimensions="1500 × 1000 px"
               />
             </div>
             <div className="mt-[2rem] text-start">
@@ -50,6 +56,11 @@ export function ContactContent() {
                 priority
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-landscape.svg"
+                ratio="3:2"
+                dimensions="1500 × 1000 px"
               />
             </div>
             <div className="mt-[2rem] text-start">

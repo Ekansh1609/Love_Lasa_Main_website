@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { PROMOTIONAL_MODAL_DATA, SITE_METADATA } from "@/data/siteData";
+import { PlaceholderSpecBadge } from "../ui/PlaceholderSpecBadge";
 
 const PROMO_STORAGE_KEY = "lovelasa_promo_dismissed";
 
@@ -97,6 +98,11 @@ export function NewsletterModal() {
             fill
             sizes="(max-width: 767px) 0px, 22rem"
             className="object-cover object-center"
+          />
+          <PlaceholderSpecBadge
+            src={PROMOTIONAL_MODAL_DATA.imageUrl}
+            ratio="4:5"
+            dimensions="1200 × 1500 px"
           />
         </div>
 

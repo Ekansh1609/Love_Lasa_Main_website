@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { EditorialItem } from "@/types";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 interface EditorialColumnsProps {
   items: EditorialItem[];
@@ -24,6 +25,7 @@ export function EditorialColumns({ items }: EditorialColumnsProps) {
               sizes="(max-width: 768px) 100vw, 50vw"
               className="w-full h-full object-cover object-center block"
             />
+            <PlaceholderSpecBadge src={item.image} ratio="9:16" dimensions="1080 × 1920 px" />
 
             {/* Centered Editorial Title */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 max-w-[90%] text-center">
