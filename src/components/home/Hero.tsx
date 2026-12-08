@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_DATA } from "@/data/siteData";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 export function Hero() {
   return (
@@ -20,6 +21,7 @@ export function Hero() {
             sizes="(max-width: 768px) 100vw, 50vw"
             className="w-full h-full object-cover object-center block"
           />
+          <PlaceholderSpecBadge src={HERO_DATA.leftImage} ratio="9:16" dimensions="1080 × 1920 px" />
         </div>
 
         {/* Right Column with Centered Overlay Headline */}
@@ -35,6 +37,7 @@ export function Hero() {
             sizes="(max-width: 768px) 100vw, 50vw"
             className="w-full h-full object-cover object-center block"
           />
+          <PlaceholderSpecBadge src={HERO_DATA.rightImage} ratio="9:16" dimensions="1080 × 1920 px" />
 
           {/* Centered Overlay Headline */}
           <div className="absolute inset-0 flex items-center justify-center p-[1.5rem] md:p-[2.5rem] text-center pointer-events-none">

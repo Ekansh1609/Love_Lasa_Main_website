@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 export function ArtisansContent() {
   return (
@@ -14,6 +15,11 @@ export function ArtisansContent() {
             priority
             sizes="100vw"
             className="object-cover object-center"
+          />
+          <PlaceholderSpecBadge
+            src="/placeholder-landscape.svg"
+            ratio="21:10 Desktop / 16:9 Mobile"
+            dimensions="2100 × 1000 px"
           />
         </div>
 
@@ -80,6 +86,11 @@ export function ArtisansContent() {
                 sizes="(max-width: 767px) 50vw, 25vw"
                 className="object-cover object-center"
               />
+              <PlaceholderSpecBadge
+                src="/placeholder-portrait.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
+              />
             </div>
             <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#ECE5D8]">
               <Image
@@ -88,6 +99,11 @@ export function ArtisansContent() {
                 fill
                 sizes="(max-width: 767px) 50vw, 25vw"
                 className="object-cover object-center"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-editorial.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
               />
             </div>
           </div>
@@ -107,6 +123,11 @@ export function ArtisansContent() {
                 fill
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-editorial.svg"
+                ratio="4:5"
+                dimensions="1400 × 1750 px"
               />
             </div>
           </div>
@@ -188,6 +209,11 @@ export function ArtisansContent() {
                 fill
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-landscape.svg"
+                ratio="3:2"
+                dimensions="1500 × 1000 px"
               />
             </div>
           </div>

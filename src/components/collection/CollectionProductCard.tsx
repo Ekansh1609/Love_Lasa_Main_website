@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ShoppingBag, Plus } from "lucide-react";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 interface CollectionProductCardProps {
   product: Product;
@@ -44,6 +45,7 @@ export function CollectionProductCard({
             className="object-cover object-center w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
           />
         )}
+        <PlaceholderSpecBadge src={product.primaryImage} ratio="4:5" dimensions="1600 × 2000 px" />
 
         {/* Quick-Add Bag Button (Desktop hover) */}
         {showQuickAdd && (

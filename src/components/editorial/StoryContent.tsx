@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { LoveLasaWordmark } from "@/components/ui/LoveLasaWordmark";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 export function StoryContent() {
   return (
@@ -52,6 +53,11 @@ export function StoryContent() {
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center"
               />
+              <PlaceholderSpecBadge
+                src="/placeholder-portrait.svg"
+                ratio="4:5"
+                dimensions="1400 × 1750 px"
+              />
             </div>
           </div>
         </div>
@@ -70,6 +76,11 @@ export function StoryContent() {
                 fill
                 sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover object-center"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-editorial.svg"
+                ratio="4:5"
+                dimensions="1400 × 1750 px"
               />
             </div>
           </div>
@@ -108,6 +119,11 @@ export function StoryContent() {
                 sizes="(max-width: 767px) 100vw, 33vw"
                 className="object-cover object-center"
               />
+              <PlaceholderSpecBadge
+                src="/placeholder-portrait.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
+              />
             </div>
           </div>
 
@@ -140,6 +156,11 @@ export function StoryContent() {
                 sizes="(max-width: 767px) 100vw, 33vw"
                 className="object-cover object-center"
               />
+              <PlaceholderSpecBadge
+                src="/placeholder-portrait.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
+              />
             </div>
           </div>
         </div>
@@ -159,6 +180,11 @@ export function StoryContent() {
                 sizes="(max-width: 767px) 50vw, 25vw"
                 className="object-cover object-center"
               />
+              <PlaceholderSpecBadge
+                src="/placeholder-editorial.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
+              />
             </div>
             <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#ECE5D8]">
               <Image
@@ -167,6 +193,11 @@ export function StoryContent() {
                 fill
                 sizes="(max-width: 767px) 50vw, 25vw"
                 className="object-cover object-center"
+              />
+              <PlaceholderSpecBadge
+                src="/placeholder-portrait.svg"
+                ratio="3:4"
+                dimensions="1200 × 1600 px"
               />
             </div>
           </div>

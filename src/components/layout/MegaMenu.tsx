@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MEGA_MENU_DATA } from "@/data/siteData";
+import { PlaceholderSpecBadge } from "../ui/PlaceholderSpecBadge";
 
 interface MegaMenuProps {
   isOpen: boolean;
@@ -69,6 +70,12 @@ export function MegaMenu({ isOpen, onClose }: MegaMenuProps) {
                       className="object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     />
                   )}
+                  <PlaceholderSpecBadge
+                    src={prod.primaryImage}
+                    ratio="3:4"
+                    dimensions="1600 × 2000"
+                    compact
+                  />
                 </div>
                 <h4 className="text-[0.75rem] font-normal text-black truncate group-hover:underline">
                   {prod.title}

@@ -16,6 +16,7 @@ import { Product, ProductSize } from "@/types";
 import { DEFAULT_GALLERY_IMAGES, DEFAULT_PRODUCT_SIZES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { CollectionProductCard } from "@/components/collection/CollectionProductCard";
+import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -126,6 +127,7 @@ export function ProductDetailView({
                   sizes="100vw"
                   className="object-cover object-center"
                 />
+                <PlaceholderSpecBadge src={src} ratio="4:5" dimensions="1600 × 2000 px" />
               </div>
             ))}
           </div>
@@ -175,6 +177,7 @@ export function ProductDetailView({
                 sizes="50vw"
                 className="object-cover object-center w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.015]"
               />
+              <PlaceholderSpecBadge src={src} ratio="4:5" dimensions="1600 × 2000 px" />
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}

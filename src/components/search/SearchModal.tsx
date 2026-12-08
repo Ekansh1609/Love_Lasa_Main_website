@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search, X } from "lucide-react";
 import { ALL_PRODUCTS } from "@/data/products";
+import { PlaceholderSpecBadge } from "../ui/PlaceholderSpecBadge";
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -116,6 +117,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       fill
                       sizes="180px"
                       className="object-cover object-center group-hover:scale-102 transition-transform duration-300"
+                    />
+                    <PlaceholderSpecBadge
+                      src={prod.primaryImage}
+                      ratio="3:4"
+                      dimensions="1600 × 2000"
+                      compact
                     />
                   </div>
                   <h5 className="text-fluid-xs font-normal text-black truncate group-hover:underline font-heading">
