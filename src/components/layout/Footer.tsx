@@ -146,7 +146,7 @@ export function Footer() {
         {/* Social Links: YouTube, Instagram, TikTok, Pinterest */}
         <div className="flex items-center justify-center gap-[0.75rem] text-[#222]">
           <a
-            href="https://www.youtube.com/@lovelasa"
+            href="https://www.youtube.com/@lahya.l"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Love Lasa on YouTube"
@@ -158,7 +158,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://www.instagram.com/lovelasa"
+            href="https://www.instagram.com/lovelasa.co"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Love Lasa on Instagram"
@@ -174,7 +174,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://www.tiktok.com/@lovelasa"
+            href="https://www.tiktok.com/@lovelasa.co"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Love Lasa on TikTok"
@@ -186,7 +186,7 @@ export function Footer() {
           </a>
 
           <a
-            href="https://www.pinterest.com/lovelasa"
+            href="https://uk.pinterest.com/lovelasaco/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Love Lasa on Pinterest"
