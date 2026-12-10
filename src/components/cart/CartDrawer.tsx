@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
@@ -17,12 +18,16 @@ export function CartDrawer() {
     subtotal,
   } = useCart();
 
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
+  const router = useRouter();
 
   const handleClose = useCallback(() => {
-    setCheckoutNotice(false);
     closeCart();
   }, [closeCart]);
+
+  const handleCheckout = () => {
+    closeCart();
+    router.push("/checkout");
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -203,26 +208,13 @@ export function CartDrawer() {
             <p className="text-fluid-xs text-[rgba(0,0,0,0.7)] font-sans">
               Taxes, duties and shipping calculated at checkout.
             </p>
-            {checkoutNotice ? (
-              <div className="p-[0.875rem] bg-white border border-[#d6d6d6] text-fluid-xs text-black font-sans space-y-[0.5rem]">
-                <p>Assisted ordering is available through our atelier while online checkout is configured.</p>
-                <Link
-                  href="/pages/contact-us"
-                  onClick={handleClose}
-                  className="inline-block underline underline-offset-2 font-medium"
-                >
-                  Contact Atelier
-                </Link>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setCheckoutNotice(true)}
-                className="w-full h-[var(--fluid-input-h)] bg-black text-white text-fluid-sm uppercase tracking-normal font-medium hover:bg-neutral-800 transition-colors cursor-pointer font-sans flex items-center justify-center"
-              >
-                Check Out
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleCheckout}
+              className="w-full h-[var(--fluid-input-h)] bg-black text-white text-fluid-sm uppercase tracking-normal font-medium hover:bg-neutral-800 transition-colors cursor-pointer font-sans flex items-center justify-center"
+            >
+              Check Out
+            </button>
           </div>
         )}
       </div>

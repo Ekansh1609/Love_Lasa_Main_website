@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   ChevronLeft,
@@ -17,6 +18,7 @@ import { DEFAULT_GALLERY_IMAGES, DEFAULT_PRODUCT_SIZES } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { CollectionProductCard } from "@/components/collection/CollectionProductCard";
 import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 
 interface ProductDetailViewProps {
   product: Product;
@@ -29,14 +31,14 @@ export function ProductDetailView({
   product,
   relatedProducts,
 }: ProductDetailViewProps) {
-  const { addToCart } = useCart();
+  const { addToCart, closeCart } = useCart();
+  const router = useRouter();
 
   const sizes = product.sizes ?? DEFAULT_PRODUCT_SIZES;
   const gallery = product.images?.length ? product.images : DEFAULT_GALLERY_IMAGES;
 
   const [selectedSize, setSelectedSize] = useState<ProductSize>(sizes[0] || "XS");
   const [addedFeedback, setAddedFeedback] = useState(false);
-  const [buyNowNotice, setBuyNowNotice] = useState(false);
   const [openAccordions, setOpenAccordions] = useState<Record<AccordionKey, boolean>>({
     description: false,
     shipping: false,
@@ -80,6 +82,12 @@ export function ProductDetailView({
     addToCart(product, selectedSize);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1600);
+  };
+
+  const handleBuyNow = () => {
+    addToCart(product, selectedSize);
+    closeCart();
+    router.push("/checkout");
   };
 
   const toggleAccordion = (key: AccordionKey) => {
@@ -234,7 +242,7 @@ export function ProductDetailView({
             </div>
 
             {/* Action Buttons: 2-Column on Desktop, Stacked on Mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-[0.75rem] mb-[1.5rem]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-[0.75rem] mb-[0.75rem]">
               <button
                 type="button"
                 onClick={handleAddToCart}
@@ -255,24 +263,20 @@ export function ProductDetailView({
 
               <button
                 type="button"
-                onClick={() => setBuyNowNotice((prev) => !prev)}
+                onClick={handleBuyNow}
                 className="w-full h-[var(--fluid-input-h)] bg-white text-black border border-black text-fluid-xs uppercase tracking-[0.08em] font-medium hover:bg-black hover:text-white transition-colors cursor-pointer font-sans flex items-center justify-center"
               >
                 Buy Now
               </button>
             </div>
 
-            {buyNowNotice && (
-              <div className="mb-[1.5rem] p-[0.875rem] bg-[#f8f8f8] border border-[#e6e6e6] text-fluid-xs text-[#333] font-sans animate-in fade-in duration-150">
-                <p>
-                  Direct checkout is being finalized. Add this piece to your cart or{" "}
-                  <Link href="/pages/contact-us" className="underline underline-offset-2 text-black">
-                    contact our atelier
-                  </Link>{" "}
-                  for immediate bespoke assistance.
-                </p>
-              </div>
-            )}
+            <div className="mb-[1.5rem]">
+              <WishlistButton
+                productId={product.id}
+                productTitle={product.title}
+                variant="button"
+              />
+            </div>
 
             {/* Collapsible Accordions: DESCRIPTION, SHIPPING, SIZE */}
             <div className="border-t border-[#e6e6e6]">
