@@ -5,6 +5,7 @@ import Link from "next/link";
 import { X, ChevronDown } from "lucide-react";
 import { NAV_LINKS, MEGA_MENU_DATA } from "@/data/siteData";
 import { LoveLasaWordmark } from "../ui/LoveLasaWordmark";
+import { useAuth } from "@/context/AuthContext";
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ export function MobileDrawer({
   onSelectCurrency,
 }: MobileDrawerProps) {
   const [shopExpanded, setShopExpanded] = useState(false);
+  const { user, signOut } = useAuth();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -125,8 +127,46 @@ export function MobileDrawer({
           })}
         </div>
 
-        {/* Currency Selector Footer */}
+        {/* Account & Currency Footer */}
         <div className="p-[1.5rem] bg-[#fafafa] border-t border-[#e6e6e6] space-y-[0.75rem]">
+          <div className="flex items-center justify-between text-fluid-xs font-sans">
+            {user ? (
+              <div className="flex items-center gap-[1rem]">
+                <Link
+                  href="/account"
+                  onClick={onClose}
+                  className="text-black underline underline-offset-2"
+                >
+                  Account
+                </Link>
+                <Link
+                  href="/wishlist"
+                  onClick={onClose}
+                  className="text-black underline underline-offset-2"
+                >
+                  Wishlist
+                </Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await signOut();
+                    onClose();
+                  }}
+                  className="text-[#666] hover:text-black cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                onClick={onClose}
+                className="text-black underline underline-offset-2"
+              >
+                Sign In / Register
+              </Link>
+            )}
+          </div>
           <div className="flex items-center justify-between text-fluid-xs text-[#666] font-sans">
             <span>Currency</span>
             <select

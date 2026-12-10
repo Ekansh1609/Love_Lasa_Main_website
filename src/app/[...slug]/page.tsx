@@ -9,7 +9,6 @@ const VALID_STOREFRONT_PREFIXES = new Set([
   "pages",
   "blogs",
   "policies",
-  "account",
 ]);
 
 interface StorefrontRouteProps {

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Search, User, Heart } from "lucide-react";
 import { NAV_LINKS } from "@/data/siteData";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { MegaMenu } from "./MegaMenu";
 import { MobileDrawer } from "./MobileDrawer";
 import { SearchModal } from "../search/SearchModal";
@@ -12,6 +14,8 @@ import { LoveLasaWordmark } from "../ui/LoveLasaWordmark";
 
 export function Header() {
   const { totalCount, openCart } = useCart();
+  const { user, isLoading: isAuthLoading } = useAuth();
+  const { wishlistCount } = useWishlist();
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -117,21 +121,28 @@ export function Header() {
 
             {/* Account Link */}
             <Link
-              href="/account"
+              href={user ? "/account" : "/login"}
               className="w-[1.875rem] h-[1.875rem] flex items-center justify-center text-black hover:opacity-70 transition-opacity"
-              aria-label="Account login"
+              aria-label={user ? "My Account" : "Sign in"}
             >
               <User className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
             </Link>
 
-            {/* Wishlist Link */}
-            <Link
-              href="/collections/all-products"
-              className="hidden sm:flex w-[1.875rem] h-[1.875rem] items-center justify-center text-black hover:opacity-70 transition-opacity"
-              aria-label="Wishlist"
-            >
-              <Heart className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
-            </Link>
+            {/* Wishlist Link — visible only when logged in */}
+            {!isAuthLoading && user && (
+              <Link
+                href="/wishlist"
+                className="relative hidden sm:flex w-[1.875rem] h-[1.875rem] items-center justify-center text-black hover:opacity-70 transition-opacity"
+                aria-label="Wishlist"
+              >
+                <Heart className="w-[0.9375rem] h-[0.9375rem]" strokeWidth={1.35} />
+                {wishlistCount > 0 && (
+                  <span className="absolute top-[0.0625rem] right-0 w-[0.875rem] h-[0.875rem] bg-[#7A1C24] text-[#FAF6EE] text-[0.525rem] rounded-full flex items-center justify-center font-normal leading-none pointer-events-none">
+                    {wishlistCount}
+                  </span>
+                )}
+              </Link>
+            )}
 
             {/* Cart Button */}
             <button

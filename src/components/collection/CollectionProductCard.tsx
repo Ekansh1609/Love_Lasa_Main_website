@@ -7,6 +7,7 @@ import { ShoppingBag, Plus } from "lucide-react";
 import { Product } from "@/types";
 import { useCart } from "@/context/CartContext";
 import { PlaceholderSpecBadge } from "@/components/ui/PlaceholderSpecBadge";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 
 interface CollectionProductCardProps {
   product: Product;
@@ -27,25 +28,35 @@ export function CollectionProductCard({
 
   return (
     <article className="group w-full flex flex-col">
-      <Link href={product.href} className="relative w-full aspect-[4/5] overflow-hidden bg-[#f4f4f4] block">
-        <Image
-          src={product.primaryImage}
-          alt={product.alt}
-          fill
-          sizes="(max-width: 767px) 50vw, 33vw"
-          className="object-cover object-center w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-        />
-
-        {product.secondaryHoverImage && (
+      <div className="relative w-full aspect-[4/5] overflow-hidden bg-[#f4f4f4]">
+        <Link href={product.href} className="relative w-full h-full block">
           <Image
-            src={product.secondaryHoverImage}
+            src={product.primaryImage}
             alt={product.alt}
             fill
             sizes="(max-width: 767px) 50vw, 33vw"
-            className="object-cover object-center w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+            className="object-cover object-center w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
-        )}
+
+          {product.secondaryHoverImage && (
+            <Image
+              src={product.secondaryHoverImage}
+              alt={product.alt}
+              fill
+              sizes="(max-width: 767px) 50vw, 33vw"
+              className="object-cover object-center w-full h-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+            />
+          )}
+        </Link>
+
         <PlaceholderSpecBadge src={product.primaryImage} ratio="4:5" dimensions="1600 × 2000 px" />
+
+        {/* Wishlist Heart Toggle (top-right) */}
+        <WishlistButton
+          productId={product.id}
+          productTitle={product.title}
+          className="absolute top-[0.625rem] right-[0.625rem]"
+        />
 
         {/* Quick-Add Bag Button (Desktop hover) */}
         {showQuickAdd && (
@@ -64,7 +75,7 @@ export function CollectionProductCard({
             </div>
           </button>
         )}
-      </Link>
+      </div>
 
       {/* Product Info Below Image */}
       <div className="pt-[0.75rem] px-[0.25rem] text-left">
